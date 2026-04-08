@@ -1,0 +1,20 @@
+<view class="page-body">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-text">加载中…</view>
+  </view>
+  <view wx:elif="{{favorites.length === 0}}" class="empty-state">
+    <view class="empty-icon">♡</view>
+    <view class="empty-text">还没有收藏的服装</view>
+  </view>
+  <view wx:else class="fav-grid">
+    <view wx:for="{{favorites}}" wx:key="_id" class="fav-card" bindtap="onClothTap" data-id="{{item.clothId}}">
+      <view class="fav-thumb">
+        <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="fav-img"/>
+        <view wx:else class="fav-placeholder">{{item.clothName}}</view>
+        <view class="fav-price">¥{{item.price}}/日</view>
+      </view>
+      <view class="fav-name">{{item.clothName}}</view>
+      <view class="fav-remove" catchtap="onRemove" data-id="{{item._id}}">×</view>
+    </view>
+  </view>
+</view>

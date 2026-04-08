@@ -1,0 +1,107 @@
+<view class="page-body">
+  <!-- Step indicator for new cloth -->
+  <view wx:if="{{!isEdit}}" class="step-bar">
+    <view class="step-dot {{step >= 1 ? 'step-on' : ''}}">1</view>
+    <view class="step-line"/>
+    <view class="step-dot {{step >= 2 ? 'step-on' : ''}}">2</view>
+    <view class="step-hint">{{step === 1 ? '选择所属风格' : '填写服装信息'}}</view>
+  </view>
+
+  <!-- STEP 1: STYLE PICKER -->
+  <block wx:if="{{step === 1}}">
+    <view class="step-title">选择所属风格</view>
+    <view class="folder-grid">
+      <view wx:for="{{styles}}" wx:key="_id"
+        class="folder-card {{selStyleId === item._id ? 'folder-sel' : ''}}"
+        bindtap="onStylePick" data-id="{{item._id}}">
+        <view class="folder-icon">{{item.icon}}</view>
+        <view class="folder-name serif">{{item.name}}</view>
+        <view class="folder-count">{{item.clothCount || 0}} 件</view>
+      </view>
+      <view class="folder-new" bindtap="onNewStyle">
+        <view class="folder-new-icon">+</view>
+        <view class="folder-new-text">新建风格</view>
+      </view>
+    </view>
+    <button class="save-btn" disabled="{{!selStyleId}}" bindtap="onNextStep">下一步</button>
+  </block>
+
+  <!-- STEP 2: FORM -->
+  <block wx:if="{{step === 2}}">
+    <view wx:if="{{!isEdit}}" class="style-hint">
+      <text>{{selStyleIcon}} {{selStyleName}}</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-section-title">基本信息</view>
+      <view class="form-field">
+        <view class="form-label">服装名称</view>
+        <input class="form-input" placeholder="例：奶茶色针织连衣裙" value="{{name}}" bindinput="onNameInput"/>
+      </view>
+      <view class="form-field">
+        <view class="form-label">租赁价格（元/日）</view>
+        <input class="form-input" placeholder="例：188" type="number" value="{{price}}" bindinput="onPriceInput"/>
+      </view>
+      <view class="form-field">
+        <view class="form-label">分类</view>
+        <view class="cat-row">
+          <view wx:for="{{categories}}" wx:key="*this"
+            class="cat-btn {{category === item ? 'cat-btn-on' : ''}}"
+            bindtap="onCatTap" data-cat="{{item}}">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-section-title">服装介绍</view>
+      <textarea class="form-textarea" placeholder="描述材质、版型、适合身形…" value="{{desc}}" bindinput="onDescInput" auto-height/>
+    </view>
+
+    <!-- IMAGES -->
+    <view class="form-section">
+      <view class="form-section-title">图片管理</view>
+      <view wx:for="{{images}}" wx:key="index" class="photo-item {{index === 0 ? 'photo-cover' : ''}}">
+        <image src="{{item}}" mode="aspectFill" class="photo-thumb"/>
+        <view class="photo-info">
+          <view class="photo-name">图片 {{index + 1}}</view>
+          <view wx:if="{{index === 0}}" class="cover-badge">封面主图</view>
+        </view>
+        <view class="photo-btns">
+          <view wx:if="{{index !== 0}}" class="ph-btn" bindtap="onSetCover" data-index="{{index}}">设封面</view>
+          <view class="ph-btn" bindtap="onMoveUp" data-index="{{index}}" style="{{index === 0 ? 'opacity:0.3' : ''}}">↑</view>
+          <view class="ph-btn" bindtap="onMoveDown" data-index="{{index}}" style="{{index === images.length-1 ? 'opacity:0.3' : ''}}">↓</view>
+          <view class="ph-btn ph-del" bindtap="onRemoveImg" data-index="{{index}}">×</view>
+        </view>
+      </view>
+      <view class="add-photo-btn" bindtap="onAddPhoto">＋ 添加图片（可多选）</view>
+      <view class="photo-hint">第一张为封面 · 可点"设封面"调整</view>
+    </view>
+
+    <!-- SIZES -->
+    <view class="form-section">
+      <view class="form-section-title">尺码</view>
+      <view class="size-chips">
+        <view wx:for="{{sizes}}" wx:key="*this" class="sz-chip">
+          {{item}}
+          <view class="sz-x" bindtap="onDelSize" data-index="{{index}}">×</view>
+        </view>
+      </view>
+      <view class="size-add-row">
+        <input class="size-input" placeholder="新尺码，如 XL" value="{{newSize}}" bindinput="onNewSizeInput" bindconfirm="onAddSize"/>
+        <view class="size-add-btn" bindtap="onAddSize">添加</view>
+      </view>
+    </view>
+
+    <!-- SCENES -->
+    <view class="form-section">
+      <view class="form-section-title">推荐搭配 / 场景</view>
+      <view wx:for="{{scenes}}" wx:key="index" class="scene-row">
+        <input class="scene-input" placeholder="例：老街巷弄·搭配复古小圆包" value="{{item}}" data-index="{{index}}" bindinput="onSceneInput"/>
+        <view class="scene-del" bindtap="onDelScene" data-index="{{index}}">×</view>
+      </view>
+      <view class="scene-add-btn" bindtap="onAddScene">+ 添加场景</view>
+    </view>
+
+    <button class="save-btn" disabled="{{!name || !price || saving}}" bindtap="onSave" loading="{{saving}}">保存</button>
+  </block>
+</view>

@@ -1,0 +1,18 @@
+.login-page {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 80rpx 64rpx; background: #fff;
+}
+.login-brand-cn {
+  font-size: 56rpx; font-weight: 200; letter-spacing: 8rpx; margin-bottom: 16rpx; color: #1a1a1a;
+}
+.login-brand-en {
+  font-size: 26rpx; font-weight: 300; letter-spacing: 10rpx; color: #aaa; margin-bottom: 120rpx;
+}
+.login-wx-btn {
+  width: 100%; height: 96rpx; background: #1a1a1a; color: #fff; border-radius: 12rpx;
+  font-size: 28rpx; letter-spacing: 6rpx; border: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.login-hint {
+  margin-top: 40rpx; font-size: 20rpx; color: #ccc; letter-spacing: 2rpx; text-align: center;
+}

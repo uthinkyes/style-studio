@@ -1,0 +1,76 @@
+<view class="page-body">
+  <!-- tabs -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'styles' ? 'tab-on' : ''}}" bindtap="onTab" data-tab="styles">风格</view>
+    <view class="tab {{activeTab === 'clothes' ? 'tab-on' : ''}}" bindtap="onTab" data-tab="clothes">服装</view>
+    <view class="tab {{activeTab === 'shares' ? 'tab-on' : ''}}" bindtap="onTab" data-tab="shares">用户分享</view>
+  </view>
+
+  <!-- STYLES -->
+  <block wx:if="{{activeTab === 'styles'}}">
+    <view wx:for="{{styles}}" wx:key="_id" class="list-item">
+      <view class="list-item-left">
+        <view class="list-item-icon">{{item.icon}}</view>
+        <view>
+          <view class="list-item-name">{{item.name}}</view>
+          <view class="list-item-sub">{{item.desc}}</view>
+        </view>
+      </view>
+      <view class="list-item-actions">
+        <view class="action-btn" bindtap="onEditStyle" data-style="{{item}}">编辑</view>
+        <view class="action-btn danger" bindtap="onDelStyle" data-id="{{item._id}}" data-name="{{item.name}}">删除</view>
+      </view>
+    </view>
+    <view class="add-btn" bindtap="onAddStyle">＋ 新增风格</view>
+  </block>
+
+  <!-- CLOTHES -->
+  <block wx:if="{{activeTab === 'clothes'}}">
+    <view class="add-btn" bindtap="onAddCloth">＋ 新增服装</view>
+    <block wx:for="{{clothGroups}}" wx:key="styleId">
+      <view class="style-group-hdr">
+        <text>{{item.icon}} {{item.styleName}}</text>
+      </view>
+      <block wx:for="{{item.cats}}" wx:for-item="catGroup" wx:key="cat">
+        <view wx:if="{{catGroup.clothes.length > 0}}" class="cat-group-hdr-sm">
+          <text class="cat-label-sm">{{catGroup.cat}}</text>
+          <text class="cat-count-sm">{{catGroup.clothes.length}} 件</text>
+        </view>
+        <view wx:for="{{catGroup.clothes}}" wx:for-item="cloth" wx:key="_id" class="list-item">
+          <view class="list-item-left">
+            <view class="list-item-icon">{{cloth.images.length > 0 ? '🖼' : '🧥'}}</view>
+            <view>
+              <view class="list-item-name">{{cloth.name}}</view>
+              <view class="list-item-sub">¥{{cloth.price}}/日 · {{cloth.stock ? '可预定' : '已下架'}}</view>
+            </view>
+          </view>
+          <view class="list-item-actions">
+            <view class="action-btn" bindtap="onEditCloth" data-id="{{cloth._id}}">编辑</view>
+            <view class="action-btn" bindtap="onToggleStock" data-id="{{cloth._id}}" data-stock="{{cloth.stock}}">{{cloth.stock ? '下架' : '上架'}}</view>
+            <view class="action-btn danger" bindtap="onDelCloth" data-id="{{cloth._id}}" data-name="{{cloth.name}}">删除</view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </block>
+
+  <!-- SHARES -->
+  <block wx:if="{{activeTab === 'shares'}}">
+    <view class="shares-meta">共 {{shares.length}} 条 · 可删除不当内容</view>
+    <view wx:if="{{shares.length === 0}}" class="empty-state">
+      <view class="empty-text">暂无用户分享</view>
+    </view>
+    <view wx:for="{{shares}}" wx:key="_id" class="share-admin-item">
+      <view class="share-admin-head">
+        <view class="share-admin-user">{{item.userName}}</view>
+        <view wx:if="{{item.flagged}}" class="flag-badge">疑似违规</view>
+        <view class="share-admin-cloth">{{item.clothName}}</view>
+      </view>
+      <view class="share-admin-cmt">{{item.comment}}</view>
+      <view class="share-admin-foot">
+        <view class="share-admin-date">{{item.createdAt}} · ♡ {{item.likes}}</view>
+        <view class="action-btn danger" bindtap="onDelShare" data-id="{{item._id}}" data-name="{{item.userName}}的分享">删除</view>
+      </view>
+    </view>
+  </block>
+</view>

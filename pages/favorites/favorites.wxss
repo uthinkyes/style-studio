@@ -1,0 +1,24 @@
+.loading-wrap { display: flex; justify-content: center; padding: 120rpx 0; }
+.loading-text { font-size: 24rpx; color: #ddd; letter-spacing: 4rpx; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 160rpx 0; gap: 20rpx; }
+.empty-icon { font-size: 72rpx; color: #eee; }
+.empty-text { font-size: 24rpx; color: #ddd; letter-spacing: 4rpx; }
+
+.fav-grid { display: flex; flex-wrap: wrap; padding: 28rpx 28rpx; gap: 20rpx; }
+.fav-card { width: calc(50% - 10rpx); border-radius: 20rpx; overflow: hidden; background: #fafafa; position: relative; }
+.fav-thumb { position: relative; aspect-ratio: 3/4; }
+.fav-img { width: 100%; height: 100%; }
+.fav-placeholder {
+  width: 100%; height: 100%; background: #f0f0ec;
+  display: flex; align-items: center; justify-content: center; font-size: 22rpx; color: #ccc;
+}
+.fav-price {
+  position: absolute; bottom: 20rpx; right: 20rpx;
+  background: rgba(0,0,0,0.5); color: #fff; font-size: 20rpx; padding: 6rpx 14rpx; border-radius: 40rpx;
+}
+.fav-name { padding: 16rpx 20rpx 20rpx; font-size: 22rpx; color: #555; }
+.fav-remove {
+  position: absolute; top: 16rpx; right: 16rpx; width: 44rpx; height: 44rpx;
+  border-radius: 50%; background: rgba(255,255,255,0.85);
+  display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #bbb;
+}

@@ -1,0 +1,98 @@
+<view class="page-body">
+  <!-- 顶部栏 -->
+  <view class="topbar">
+    <view>
+      <view class="topbar-label">ADMIN · STYLE STUDIO</view>
+      <view class="topbar-title serif">档期总览</view>
+    </view>
+    <navigator url="/pages/admin-mgmt/admin-mgmt" class="mgmt-btn">内容管理</navigator>
+  </view>
+
+  <!-- 待确认提示条 -->
+  <view wx:if="{{pendingCount > 0}}" class="pending-banner" bindtap="scrollToPending">
+    <view class="pending-left">
+      <view class="pending-dot"/>
+      <view class="pending-text">共 {{pendingCount}} 条预定待确认</view>
+    </view>
+    <view class="pending-pill">查看 ↓</view>
+  </view>
+
+  <!-- 日期列表 -->
+  <scroll-view scroll-y class="schedule-scroll" scroll-into-view="{{scrollTarget}}" enhanced>
+    <view wx:for="{{dateGroups}}" wx:key="date" id="date-{{item.dateKey}}">
+      <view class="date-hdr">
+        <view class="date-day">{{item.weekDay}}</view>
+        <view class="date-short">{{item.shortDate}}</view>
+        <view wx:if="{{item.bookings.length > 0}}"
+          class="date-badge {{item.hasPending ? 'badge-p' : 'badge-ok'}}">
+          {{item.hasPending ? item.pendingCount + ' 待确认' : '全部确认'}}
+        </view>
+      </view>
+      <view wx:if="{{item.bookings.length === 0}}" class="empty-day">暂无预定</view>
+      <view wx:for="{{item.bookings}}" wx:for-item="bk" wx:key="_id"
+        id="bk-{{bk._id}}"
+        class="bk-row {{bk.status === 'pending' ? 'bk-pend' : 'bk-conf'}}"
+        bindtap="onBkTap" data-bk="{{bk}}">
+        <view class="bk-inner">
+          <view class="bk-main">
+            <view class="bk-cloth">{{bk.clothName}}</view>
+            <view class="bk-meta">{{bk.name}} 女士 · ****{{bk.phone}}</view>
+          </view>
+          <view class="bk-right">
+            <view class="bk-time">{{bk.time}}</view>
+            <view class="pill {{bk.status === 'pending' ? 'pill-pending' : 'pill-confirmed'}}">
+              {{bk.status === 'pending' ? '待确认' : '已确认'}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view style="height:80rpx"/>
+  </scroll-view>
+
+  <!-- 预定详情弹窗 -->
+  <view class="overlay" wx:if="{{showDetail}}" bindtap="onCloseDetail">
+    <view class="sheet" catchtap="">
+      <view class="sheet-handle"/>
+      <view class="sheet-head">
+        <view>
+          <view class="detail-cloth-name serif">{{selBk.clothName}}</view>
+          <view class="detail-cloth-style">{{selBk.styleName}}</view>
+          <view style="display:flex;align-items:center;gap:16rpx;margin-top:8rpx">
+            <view style="font-size:20rpx;color:#ccc">#{{selBk._id}}</view>
+            <view class="pill {{selBk.status === 'pending' ? 'pill-pending' : 'pill-confirmed'}}">
+              {{selBk.status === 'pending' ? '待确认' : '已确认'}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="dt-sec">
+        <view class="dt-sec-ttl">预定信息</view>
+        <view class="dt-row"><view class="dt-lbl">日期</view><view class="dt-val">{{selBk.date}}</view></view>
+        <view class="dt-row"><view class="dt-lbl">取件时间</view><view class="dt-val">{{selBk.time}}</view></view>
+        <view class="dt-row"><view class="dt-lbl">客人称呼</view><view class="dt-val">{{selBk.name}} 女士</view></view>
+        <view class="dt-row"><view class="dt-lbl">手机尾号</view><view class="dt-val">****{{selBk.phone}}</view></view>
+      </view>
+      <view wx:if="{{selBk.note}}" class="dt-sec">
+        <view class="dt-sec-ttl">备注</view>
+        <view class="dt-note">{{selBk.note}}</view>
+      </view>
+
+      <view class="dt-acts">
+        <block wx:if="{{selBk.status === 'pending'}}">
+          <button class="a-confirm" bindtap="onConfirm">确认预定</button>
+          <button class="a-cancel" bindtap="onCancel">取消</button>
+        </block>
+        <block wx:elif="{{selBk.status === 'confirmed'}}">
+          <button class="a-done" disabled>已确认</button>
+          <button class="a-cancel" bindtap="onCancel">取消预定</button>
+        </block>
+      </view>
+      <view class="ct-row">
+        <button class="ct-wx" open-type="contact">💬 微信联系</button>
+        <view class="ct-ph" bindtap="onCallClient">📞 拨打电话</view>
+      </view>
+    </view>
+  </view>
+</view>

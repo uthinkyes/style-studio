@@ -1,0 +1,152 @@
+<view class="page-body">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-text">加载中…</view>
+  </view>
+
+  <block wx:else>
+    <!-- 图片轮播 -->
+    <swiper class="img-swiper" indicator-dots="{{cloth.images.length > 1}}"
+      indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#fff"
+      autoplay="{{false}}">
+      <swiper-item wx:for="{{cloth.images}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" class="swiper-img"/>
+      </swiper-item>
+    </swiper>
+
+    <!-- 基本信息 -->
+    <view class="detail-body">
+      <view class="detail-row-top">
+        <view>
+          <view class="detail-name serif">{{cloth.name}}</view>
+          <view class="detail-price">¥{{cloth.price}}<text class="detail-price-sub"> / 天</text></view>
+        </view>
+        <view class="fav-btn" bindtap="onToggleFavorite">
+          <text class="fav-icon {{isFavorited ? 'fav-on' : ''}}">{{isFavorited ? '♥' : '♡'}}</text>
+        </view>
+      </view>
+      <view class="detail-desc">{{cloth.desc}}</view>
+
+      <!-- 尺码 -->
+      <view wx:if="{{cloth.sizes.length > 0}}">
+        <view class="section-title">尺码</view>
+        <view class="size-row">
+          <view wx:for="{{cloth.sizes}}" wx:key="*this"
+            class="size-btn {{selectedSize === item ? 'size-btn-sel' : ''}}"
+            bindtap="onSizeTap" data-size="{{item}}">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 穿搭场景 -->
+      <view wx:if="{{cloth.scenes.length > 0}}">
+        <view class="section-title">穿搭场景</view>
+        <scroll-view scroll-x class="scenes-scroll">
+          <view wx:for="{{cloth.scenes}}" wx:key="*this" class="scene-card">
+            <view class="scene-text">{{item}}</view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 真实穿搭 -->
+      <view class="section-title">真实穿搭</view>
+      <view wx:if="{{shares.length === 0}}" class="shares-empty">还没有人分享，成为第一个吧</view>
+      <view wx:for="{{shares}}" wx:key="_id" class="share-card">
+        <view class="share-head">
+          <view class="share-avatar">{{item.userAvatar}}</view>
+          <view class="share-user">{{item.userName}}</view>
+        </view>
+        <image wx:if="{{item.imageUrl}}" src="{{item.imageUrl}}" mode="aspectFill" class="share-img"/>
+        <view class="share-comment">{{item.comment}}</view>
+        <view class="share-footer">
+          <view class="share-like" bindtap="onLikeTap" data-id="{{item._id}}">♡ {{item.likes}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="book-bar">
+      <view class="cs-btn" bindtap="onCSTop">💬</view>
+      <button class="book-btn" bindtap="onBookTap" disabled="{{!cloth.stock}}">
+        {{cloth.stock ? '立即预定' : '暂无库存'}}
+      </button>
+    </view>
+
+    <!-- 预定弹窗 -->
+    <view class="overlay" wx:if="{{showBookSheet}}" bindtap="onCloseBook">
+      <view class="sheet book-sheet" catchtap="">
+        <view class="sheet-handle"/>
+        <view class="sheet-head">
+          <view class="sheet-title">预定 · {{cloth.name}}</view>
+          <view class="sheet-close" bindtap="onCloseBook">×</view>
+        </view>
+        <view class="sheet-body">
+          <!-- 日期 -->
+          <view class="cal-month">
+            <view class="cal-month-label serif">{{calYear}}年 {{calMonth}}月</view>
+          </view>
+          <view class="cal-week-labels">
+            <view wx:for="{{weekLabels}}" wx:key="*this" class="cal-week-cell">{{item}}</view>
+          </view>
+          <view class="cal-grid">
+            <view wx:for="{{calCells}}" wx:key="index"
+              class="cal-cell {{item.empty ? 'cal-empty' : ''}} {{item.booked ? 'cal-booked' : ''}} {{item.selected ? 'cal-selected' : ''}} {{item.past ? 'cal-past' : ''}}"
+              bindtap="onDateTap" data-day="{{item.day}}">
+              {{item.day}}
+            </view>
+          </view>
+          <!-- 时间 -->
+          <view class="time-section">
+            <view class="section-title">取件时间</view>
+            <view class="time-row">
+              <view wx:for="{{timeSlots}}" wx:key="*this"
+                class="time-btn {{selectedTime === item ? 'time-btn-sel' : ''}}"
+                bindtap="onTimeTap" data-time="{{item}}">{{item}}</view>
+            </view>
+          </view>
+          <!-- 信息 -->
+          <view class="form-section">
+            <view class="form-section-title">预约信息</view>
+            <view class="form-field">
+              <view class="form-label">称呼</view>
+              <input class="form-input" placeholder="您的称呼" bindinput="onNameInput" value="{{bookName}}"/>
+            </view>
+            <view class="form-field">
+              <view class="form-label">手机尾号四位</view>
+              <input class="form-input" placeholder="用于取件核对" type="number" maxlength="4" bindinput="onPhoneInput" value="{{bookPhone}}"/>
+            </view>
+            <view class="form-field">
+              <view class="form-label">备注（选填）</view>
+              <input class="form-input" placeholder="特殊需求或到店时间" bindinput="onNoteInput" value="{{bookNote}}"/>
+            </view>
+          </view>
+          <button class="save-btn" disabled="{{!canConfirm}}" bindtap="onConfirmBook" loading="{{booking}}">确认预定</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 客服弹窗 -->
+    <view class="overlay" wx:if="{{showCS}}" bindtap="onCloseCS">
+      <view class="sheet" catchtap="">
+        <view class="sheet-handle"/>
+        <view class="sheet-head">
+          <view class="sheet-title">联系我们</view>
+          <view class="sheet-close" bindtap="onCloseCS">×</view>
+        </view>
+        <button class="cs-option" open-type="contact">
+          <view class="cs-option-icon">💬</view>
+          <view>
+            <view class="cs-option-label">微信客服</view>
+            <view class="cs-option-sub">直接发消息给我们</view>
+          </view>
+        </button>
+        <view class="cs-option" bindtap="onCallPhone">
+          <view class="cs-option-icon">📞</view>
+          <view>
+            <view class="cs-option-label">电话联系</view>
+            <view class="cs-option-sub">拨打客服电话</view>
+          </view>
+        </view>
+        <view style="height:60rpx"/>
+      </view>
+    </view>
+  </block>
+</view>

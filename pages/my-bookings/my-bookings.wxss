@@ -1,0 +1,23 @@
+.loading-wrap { display: flex; justify-content: center; padding: 120rpx 0; }
+.loading-text { font-size: 24rpx; color: #ddd; letter-spacing: 4rpx; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 160rpx 0; gap: 20rpx; }
+.empty-icon { font-size: 72rpx; color: #eee; }
+.empty-text { font-size: 24rpx; color: #ddd; letter-spacing: 4rpx; }
+.list-meta { padding: 32rpx 40rpx 16rpx; font-size: 20rpx; color: #bbb; letter-spacing: 4rpx; }
+
+.booking-card { margin: 0 32rpx 24rpx; border: 2rpx solid #f0f0f0; border-radius: 20rpx; overflow: hidden; }
+.booking-card-head {
+  padding: 28rpx 32rpx 20rpx; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2rpx solid #f8f8f8;
+}
+.booking-card-name { font-size: 28rpx; font-weight: 300; }
+.booking-card-body { padding: 24rpx 32rpx; }
+.booking-row { display: flex; justify-content: space-between; margin-bottom: 16rpx; }
+.booking-row:last-child { margin-bottom: 0; }
+.booking-lbl { font-size: 22rpx; color: #bbb; }
+.booking-val { font-size: 22rpx; color: #555; }
+.booking-card-foot { padding: 20rpx 32rpx; background: #fafafa; display: flex; justify-content: flex-end; gap: 16rpx; }
+.booking-action {
+  font-size: 22rpx; color: #888; padding: 8rpx 20rpx;
+  border: 2rpx solid #eee; border-radius: 8rpx; background: #fff;
+}

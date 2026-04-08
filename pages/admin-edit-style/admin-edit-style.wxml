@@ -1,0 +1,24 @@
+<view class="page-body">
+  <view class="form-section">
+    <view class="form-section-title">基本信息</view>
+    <view class="form-field">
+      <view class="form-label">风格名称</view>
+      <input class="form-input" placeholder="例：莫兰迪色系" value="{{name}}" bindinput="onNameInput"/>
+    </view>
+    <view class="form-field">
+      <view class="form-label">简介</view>
+      <input class="form-input" placeholder="适合的场景或特点" value="{{desc}}" bindinput="onDescInput"/>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-section-title">图标</view>
+    <view class="icon-grid">
+      <view wx:for="{{icons}}" wx:key="*this"
+        class="icon-cell {{icon === item ? 'icon-sel' : ''}}"
+        bindtap="onIconTap" data-icon="{{item}}">{{item}}</view>
+    </view>
+  </view>
+
+  <button class="save-btn" disabled="{{!name}}" bindtap="onSave" loading="{{saving}}">保存</button>
+</view>

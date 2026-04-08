@@ -1,0 +1,20 @@
+.home-head {
+  padding: 48rpx 48rpx 36rpx; border-bottom: 2rpx solid #f5f5f5;
+}
+.home-label { font-size: 20rpx; color: #bbb; letter-spacing: 8rpx; margin-bottom: 8rpx; }
+.home-title { font-size: 44rpx; font-weight: 200; letter-spacing: 4rpx; }
+
+.style-item {
+  padding: 44rpx 48rpx; border-bottom: 2rpx solid #f8f8f8;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.style-item:active { background: #fafafa; }
+.style-item-left { flex: 1; }
+.style-item-name { font-size: 36rpx; font-weight: 300; letter-spacing: 2rpx; margin-bottom: 8rpx; }
+.style-item-desc { font-size: 22rpx; color: #bbb; letter-spacing: 1rpx; }
+.style-item-right { display: flex; align-items: center; gap: 16rpx; }
+.style-item-count { font-size: 20rpx; color: #ccc; background: #f8f8f8; padding: 6rpx 16rpx; border-radius: 40rpx; }
+.style-item-arrow { font-size: 32rpx; color: #ddd; }
+
+.loading-wrap { display: flex; justify-content: center; padding: 120rpx 0; }
+.loading-text { font-size: 24rpx; color: #ddd; letter-spacing: 4rpx; }

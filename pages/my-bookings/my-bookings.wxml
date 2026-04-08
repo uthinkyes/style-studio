@@ -1,0 +1,37 @@
+<view class="page-body">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-text">加载中…</view>
+  </view>
+  <view wx:elif="{{bookings.length === 0}}" class="empty-state">
+    <view class="empty-icon">◻</view>
+    <view class="empty-text">暂无预定记录</view>
+  </view>
+  <view wx:else>
+    <view class="list-meta">共 {{bookings.length}} 条预定</view>
+    <view wx:for="{{bookings}}" wx:key="_id" class="booking-card">
+      <view class="booking-card-head">
+        <view class="booking-card-name serif">{{item.clothName}}</view>
+        <view class="pill {{item.status === 'confirmed' ? 'pill-confirmed' : item.status === 'completed' ? 'pill-completed' : 'pill-pending'}}">
+          {{item.status === 'confirmed' ? '已确认' : item.status === 'completed' ? '已完成' : '待确认'}}
+        </view>
+      </view>
+      <view class="booking-card-body">
+        <view class="booking-row">
+          <view class="booking-lbl">日期</view>
+          <view class="booking-val">{{item.date}}</view>
+        </view>
+        <view class="booking-row">
+          <view class="booking-lbl">取件时间</view>
+          <view class="booking-val">{{item.time}}</view>
+        </view>
+        <view class="booking-row">
+          <view class="booking-lbl">费用</view>
+          <view class="booking-val">¥{{item.price}}/日</view>
+        </view>
+      </view>
+      <view class="booking-card-foot">
+        <view class="booking-action" bindtap="onContact">联系客服</view>
+      </view>
+    </view>
+  </view>
+</view>

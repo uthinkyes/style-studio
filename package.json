@@ -1,0 +1,26 @@
+{
+  "name": "style-studio",
+  "version": "1.0.0",
+  "description": "阿秋摄影 BukuriStudio - WeChat Mini Program",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "lint": "eslint 'pages/**/*.js' 'cloudfunctions/**/*.js' 'app.js'",
+    "test": "node test/run.js",
+    "install:cloudfunctions": "for dir in cloudfunctions/*/; do (cd \"$dir\" && npm install); done"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uthinkyes/style-studio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/uthinkyes/style-studio/issues"
+  },
+  "homepage": "https://github.com/uthinkyes/style-studio#readme",
+  "devDependencies": {
+    "eslint": "^8.57.1"
+  }
+}

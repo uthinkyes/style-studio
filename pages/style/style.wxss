@@ -1,0 +1,41 @@
+.style-hero {
+  padding: 56rpx 48rpx 40rpx; border-bottom: 2rpx solid #f5f5f5;
+}
+.style-hero-title { font-size: 52rpx; font-weight: 200; letter-spacing: 4rpx; margin-bottom: 12rpx; }
+.style-hero-desc { font-size: 24rpx; color: #aaa; line-height: 1.8; }
+
+.cat-group { margin-bottom: 8rpx; }
+.cat-group-hdr {
+  padding: 20rpx 48rpx 12rpx; background: #f9f9f7;
+  display: flex; align-items: center; gap: 16rpx; border-bottom: 2rpx solid #f0f0f0;
+}
+.cat-label { font-size: 18rpx; color: #aaa; letter-spacing: 6rpx; }
+.cat-count { font-size: 18rpx; color: #ccc; }
+
+.waterfall {
+  display: flex; flex-wrap: wrap; padding: 20rpx 28rpx; gap: 20rpx;
+}
+.cloth-card {
+  width: calc(50% - 10rpx); border-radius: 20rpx; overflow: hidden; background: #fafafa;
+}
+.cloth-thumb { position: relative; aspect-ratio: 3/4; }
+.cloth-img { width: 100%; height: 100%; }
+.cloth-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: #f0f0ec; font-size: 24rpx; color: #ccc; text-align: center; padding: 20rpx;
+}
+.sold-mask {
+  position: absolute; inset: 0; background: rgba(255,255,255,0.65);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22rpx; color: #aaa; letter-spacing: 4rpx;
+}
+.price-tag {
+  position: absolute; bottom: 20rpx; right: 20rpx;
+  background: rgba(0,0,0,0.5); color: #fff; font-size: 20rpx; padding: 6rpx 14rpx; border-radius: 40rpx;
+}
+.cloth-name { padding: 16rpx 20rpx 20rpx; font-size: 22rpx; color: #555; }
+
+.loading-wrap { display: flex; justify-content: center; padding: 120rpx 0; }
+.loading-text { font-size: 24rpx; color: #ddd; letter-spacing: 4rpx; }
+.empty-state { display: flex; justify-content: center; padding: 120rpx 0; }
+.empty-text { font-size: 24rpx; color: #ddd; letter-spacing: 4rpx; }

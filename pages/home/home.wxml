@@ -1,0 +1,23 @@
+<view class="page-body">
+  <view class="home-head">
+    <view class="home-label">STYLE STUDIO</view>
+    <view class="home-title serif">选一个风格</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-text">加载中…</view>
+  </view>
+
+  <view wx:else>
+    <view wx:for="{{styles}}" wx:key="_id" class="style-item" bindtap="onStyleTap" data-id="{{item._id}}" data-name="{{item.name}}" data-desc="{{item.desc}}" data-icon="{{item.icon}}">
+      <view class="style-item-left">
+        <view class="style-item-name serif">{{item.name}}</view>
+        <view class="style-item-desc">{{item.desc}}</view>
+      </view>
+      <view class="style-item-right">
+        <view class="style-item-count">{{item.clothCount}} 件</view>
+        <view class="style-item-arrow">›</view>
+      </view>
+    </view>
+  </view>
+</view>
