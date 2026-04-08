@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/profile/profile",
+    "pages/style/style",
+    "pages/cloth/cloth",
+    "pages/booking-result/booking-result",
+    "pages/my-bookings/my-bookings",
+    "pages/favorites/favorites",
+    "pages/admin-schedule/admin-schedule",
+    "pages/admin-mgmt/admin-mgmt",
+    "pages/admin-edit-cloth/admin-edit-cloth",
+    "pages/admin-edit-style/admin-edit-style"
+  ],
+  "tabBar": {
+    "color": "#bbbbbb",
+    "selectedColor": "#1a1a1a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "风格"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "阿秋摄影",
+    "navigationBarTextStyle": "black"
+  },
+  "cloud": true,
+  "sitemapLocation": "sitemap.json"
+}

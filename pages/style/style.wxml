@@ -1,0 +1,36 @@
+<view class="page-body">
+  <view class="style-hero">
+    <view class="style-hero-title serif">{{name}}</view>
+    <view class="style-hero-desc">{{desc}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-text">加载中…</view>
+  </view>
+
+  <block wx:else>
+    <block wx:for="{{categories}}" wx:key="cat">
+      <view wx:if="{{item.clothes.length > 0}}" class="cat-group">
+        <view class="cat-group-hdr">
+          <text class="cat-label">{{item.cat}}</text>
+          <text class="cat-count">{{item.clothes.length}} 件</text>
+        </view>
+        <view class="waterfall">
+          <view wx:for="{{item.clothes}}" wx:for-item="cloth" wx:key="_id"
+            class="cloth-card" bindtap="onClothTap" data-id="{{cloth._id}}">
+            <view class="cloth-thumb {{cloth.stock ? '' : 'out-of-stock'}}">
+              <image wx:if="{{cloth.images.length > 0}}" src="{{cloth.images[0]}}" mode="aspectFill" class="cloth-img"/>
+              <view wx:else class="cloth-placeholder">{{cloth.name}}</view>
+              <view wx:if="{{!cloth.stock}}" class="sold-mask">已约满</view>
+              <view class="price-tag">¥{{cloth.price}}/日</view>
+            </view>
+            <view class="cloth-name">{{cloth.name}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{empty}}" class="empty-state">
+      <view class="empty-text">该风格暂无服装</view>
+    </view>
+  </block>
+</view>

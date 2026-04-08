@@ -1,0 +1,13 @@
+.result-page {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 80rpx; background: #fff;
+}
+.result-icon { font-size: 112rpx; margin-bottom: 32rpx; }
+.result-title { font-size: 32rpx; font-weight: 300; letter-spacing: 4rpx; margin-bottom: 16rpx; }
+.result-sub { font-size: 24rpx; color: #888; margin-bottom: 8rpx; }
+.result-sub2 { font-size: 22rpx; color: #bbb; letter-spacing: 1rpx; }
+.result-btn {
+  margin-top: 80rpx; padding: 0 80rpx; height: 88rpx; background: #1a1a1a; color: #fff;
+  border-radius: 8rpx; font-size: 24rpx; letter-spacing: 4rpx; border: none;
+}
+.result-home { margin-top: 32rpx; font-size: 22rpx; color: #bbb; }

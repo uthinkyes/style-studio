@@ -1,0 +1,8 @@
+<view class="result-page">
+  <view class="result-icon">✓</view>
+  <view class="result-title serif">预定成功</view>
+  <view class="result-sub">{{clothName}}</view>
+  <view class="result-sub2">我们将在 24 小时内确认您的预定</view>
+  <button class="result-btn" bindtap="onViewBookings">查看预定</button>
+  <view class="result-home" bindtap="onGoHome">返回首页</view>
+</view>

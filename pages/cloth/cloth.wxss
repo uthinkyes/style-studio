@@ -1,0 +1,92 @@
+.loading-wrap { display: flex; justify-content: center; padding: 120rpx 0; }
+.loading-text { font-size: 24rpx; color: #ddd; letter-spacing: 4rpx; }
+
+.img-swiper { width: 100%; height: 560rpx; background: #f5f5f0; }
+.swiper-img { width: 100%; height: 100%; }
+
+.detail-body { padding: 40rpx 40rpx 200rpx; }
+.detail-row-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8rpx; }
+.detail-name { font-size: 40rpx; font-weight: 300; letter-spacing: 2rpx; margin-bottom: 8rpx; }
+.detail-price { font-size: 52rpx; font-weight: 200; }
+.detail-price-sub { font-size: 20rpx; color: #bbb; }
+.detail-desc { font-size: 24rpx; color: #999; line-height: 1.9; margin: 24rpx 0 40rpx; }
+
+.fav-btn { width: 72rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; }
+.fav-icon { font-size: 48rpx; color: #ccc; transition: all 0.15s; }
+.fav-on { color: #e07070; }
+
+.size-row { display: flex; gap: 16rpx; flex-wrap: wrap; margin-bottom: 48rpx; }
+.size-btn {
+  padding: 12rpx 32rpx; border: 2rpx solid #e5e5e5; border-radius: 4rpx; font-size: 22rpx; color: #666;
+}
+.size-btn-sel { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+.scenes-scroll { white-space: nowrap; margin-bottom: 48rpx; }
+.scene-card {
+  display: inline-block; width: 260rpx; background: #fafafa; border-radius: 16rpx;
+  padding: 24rpx 20rpx; margin-right: 16rpx; white-space: normal; vertical-align: top;
+}
+.scene-text { font-size: 22rpx; color: #666; line-height: 1.6; }
+
+.shares-empty { font-size: 24rpx; color: #ddd; letter-spacing: 2rpx; padding: 16rpx 0 32rpx; }
+.share-card { background: #fafafa; border-radius: 20rpx; overflow: hidden; margin-bottom: 32rpx; }
+.share-head { display: flex; align-items: center; gap: 20rpx; padding: 24rpx 28rpx 16rpx; }
+.share-avatar { font-size: 32rpx; }
+.share-user { font-size: 24rpx; color: #888; }
+.share-img { width: 100%; height: 400rpx; display: block; }
+.share-comment { padding: 16rpx 28rpx; font-size: 22rpx; color: #666; line-height: 1.7; }
+.share-footer { padding: 0 28rpx 24rpx; }
+.share-like { font-size: 22rpx; color: #bbb; }
+
+.book-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+  border-top: 2rpx solid #f0f0f0; padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  display: flex; gap: 20rpx; z-index: 50;
+}
+.cs-btn {
+  width: 92rpx; height: 92rpx; border: 2rpx solid #eee; border-radius: 16rpx;
+  display: flex; align-items: center; justify-content: center; font-size: 40rpx; background: #fff;
+}
+.book-btn {
+  flex: 1; height: 92rpx; background: #1a1a1a; color: #fff; border-radius: 12rpx;
+  font-size: 26rpx; letter-spacing: 6rpx; border: none;
+}
+.book-btn[disabled] { background: #ccc; }
+
+/* BOOKING SHEET */
+.book-sheet { padding-bottom: env(safe-area-inset-bottom); }
+.sheet-body { padding: 0 40rpx 24rpx; }
+.cal-month { padding: 32rpx 0 20rpx; }
+.cal-month-label { font-size: 26rpx; font-weight: 300; letter-spacing: 4rpx; }
+.cal-week-labels { display: flex; margin-bottom: 16rpx; }
+.cal-week-cell { flex: 1; text-align: center; font-size: 18rpx; color: #ccc; letter-spacing: 2rpx; }
+.cal-grid { display: flex; flex-wrap: wrap; gap: 8rpx; margin-bottom: 40rpx; }
+.cal-cell {
+  width: calc((100% - 48rpx) / 7); aspect-ratio: 1; border-radius: 50%; border: none; background: none;
+  display: flex; align-items: center; justify-content: center; font-size: 22rpx; color: #1a1a1a;
+}
+.cal-empty { visibility: hidden; }
+.cal-booked { color: #ddd; }
+.cal-past { color: #ddd; }
+.cal-selected { background: #1a1a1a !important; color: #fff !important; }
+
+.time-section { margin-bottom: 8rpx; }
+.time-row { display: flex; gap: 16rpx; flex-wrap: wrap; margin-bottom: 16rpx; }
+.time-btn {
+  padding: 12rpx 24rpx; border: 2rpx solid #eee; border-radius: 8rpx;
+  font-size: 22rpx; color: #888; background: #fff;
+}
+.time-btn-sel { border-color: #1a1a1a; background: #1a1a1a; color: #fff; }
+
+/* CS SHEET */
+.cs-option {
+  display: flex; align-items: center; gap: 32rpx; padding: 36rpx 40rpx;
+  border-bottom: 2rpx solid #f8f8f8; background: #fff; border: none; width: 100%;
+  text-align: left;
+}
+.cs-option-icon {
+  width: 88rpx; height: 88rpx; background: #f8f8f8; border-radius: 20rpx;
+  display: flex; align-items: center; justify-content: center; font-size: 44rpx; flex-shrink: 0;
+}
+.cs-option-label { font-size: 28rpx; font-weight: 300; margin-bottom: 4rpx; }
+.cs-option-sub { font-size: 20rpx; color: #bbb; }
